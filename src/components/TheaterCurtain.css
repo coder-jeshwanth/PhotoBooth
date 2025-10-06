@@ -1,0 +1,301 @@
+/* Theater Curtain Styles */
+.theater-curtain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+/* Curtain Panels */
+.curtain-panel {
+  position: absolute;
+  top: 0;
+  width: 50%;
+  height: 100%;
+  transition: transform 1s ease;
+  opacity: 0.95;
+  box-shadow: inset -5px 0 15px rgba(0, 0, 0, 0.3);
+}
+
+.curtain-left {
+  left: 0;
+  transform: translateX(0%);
+}
+
+.curtain-right {
+  right: 0;
+  transform: translateX(0%);
+}
+
+/* Open state animations */
+.theater-curtain.open .curtain-left {
+  transform: translateX(-100%);
+}
+
+.theater-curtain.open .curtain-right {
+  transform: translateX(100%);
+}
+
+/* Red striped pattern */
+.curtain-stripes {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    90deg,
+    #8B0000 0px,
+    #8B0000 8px,
+    #A52A2A 8px,
+    #A52A2A 12px,
+    #DC143C 12px,
+    #DC143C 20px,
+    #B22222 20px,
+    #B22222 24px,
+    #8B0000 24px,
+    #8B0000 32px
+  );
+  position: relative;
+}
+
+/* Add texture overlay */
+.curtain-stripes::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.1) 2px,
+    rgba(0, 0, 0, 0.1) 3px
+  );
+}
+
+/* Add fabric shimmer effect */
+.curtain-stripes::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.1) 0%,
+    transparent 30%,
+    transparent 70%,
+    rgba(255, 255, 255, 0.1) 100%
+  );
+}
+
+/* Curtain Rod */
+.curtain-rod {
+  position: absolute;
+  top: -5px;
+  left: -10px;
+  right: -10px;
+  height: 15px;
+  background: linear-gradient(
+    180deg,
+    #FFD700 0%,
+    #FFA500 50%,
+    #FF8C00 100%
+  );
+  border-radius: 8px;
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    inset 0 1px 2px rgba(255, 255, 255, 0.5);
+  z-index: 11;
+}
+
+/* Curtain rod caps */
+.curtain-rod::before,
+.curtain-rod::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  width: 20px;
+  height: 19px;
+  background: linear-gradient(
+    180deg,
+    #FFD700 0%,
+    #FFA500 50%,
+    #FF8C00 100%
+  );
+  border-radius: 50%;
+  box-shadow: 
+    0 2px 4px rgba(0, 0, 0, 0.3),
+    inset 0 1px 2px rgba(255, 255, 255, 0.5);
+}
+
+.curtain-rod::before {
+  left: -10px;
+}
+
+.curtain-rod::after {
+  right: -10px;
+}
+
+/* Curtain Valance (decorative top piece) */
+.curtain-valance {
+  position: absolute;
+  top: 10px;
+  left: 0;
+  right: 0;
+  height: 30px;
+  background: repeating-linear-gradient(
+    90deg,
+    #8B0000 0px,
+    #8B0000 8px,
+    #A52A2A 8px,
+    #A52A2A 12px,
+    #DC143C 12px,
+    #DC143C 20px,
+    #B22222 20px,
+    #B22222 24px,
+    #8B0000 24px,
+    #8B0000 32px
+  );
+  border-radius: 0 0 15px 15px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.4);
+  z-index: 11;
+  opacity: 0.95;
+}
+
+/* Curtain Tassels */
+.curtain-tassels {
+  position: absolute;
+  bottom: 20%;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  z-index: 1;
+}
+
+.curtain-right .curtain-tassels {
+  left: 10px;
+  right: auto;
+}
+
+.tassel {
+  width: 12px;
+  height: 40px;
+  background: linear-gradient(
+    180deg,
+    #FFD700 0%,
+    #FFA500 30%,
+    #8B4513 70%,
+    #654321 100%
+  );
+  border-radius: 6px;
+  position: relative;
+  box-shadow: 
+    2px 2px 4px rgba(0, 0, 0, 0.3),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.3);
+}
+
+/* Tassel cord */
+.tassel::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 2px;
+  height: 15px;
+  background: #8B4513;
+  border-radius: 1px;
+}
+
+/* Tassel fringe */
+.tassel::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    #8B4513 0px,
+    #8B4513 1px,
+    transparent 1px,
+    transparent 2px
+  );
+}
+
+/* Subtle swaying animation for tassels */
+.tassel {
+  animation: tassel-sway 3s ease-in-out infinite;
+  animation-delay: calc(var(--index, 0) * 0.5s);
+}
+
+.tassel:nth-child(1) { --index: 0; }
+.tassel:nth-child(2) { --index: 1; }
+.tassel:nth-child(3) { --index: 2; }
+
+@keyframes tassel-sway {
+  0%, 100% { transform: rotate(0deg); }
+  50% { transform: rotate(2deg); }
+}
+
+/* Curtain opening sound effect simulation with visual feedback */
+.theater-curtain.open {
+  animation: curtain-opening-effect 1s ease;
+}
+
+@keyframes curtain-opening-effect {
+  0% {
+    filter: none;
+  }
+  10% {
+    filter: brightness(1.1);
+  }
+  20% {
+    filter: brightness(1);
+  }
+  100% {
+    filter: none;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .curtain-tassels {
+    right: 5px;
+    gap: 10px;
+  }
+  
+  .curtain-right .curtain-tassels {
+    left: 5px;
+  }
+  
+  .tassel {
+    width: 10px;
+    height: 30px;
+  }
+  
+  .curtain-rod {
+    height: 12px;
+  }
+  
+  .curtain-valance {
+    height: 25px;
+  }
+}
+
+/* Add a subtle depth effect to the whole curtain */
+.theater-curtain {
+  filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.3));
+}
